@@ -2,6 +2,22 @@
 
 In the codex-rs folder where the rust code lives:
 
+- This fork is maintained as a downstream development branch of
+  `openai/codex`. Keep `main` tracking upstream with minimal local changes.
+  Use `custom/base` as the long-lived downstream integration branch and create
+  focused `feature/*` branches from it for individual changes.
+- When adding downstream-only functionality, prefer extension points that keep
+  future upstream merges cheap: plugins, skills, MCP integrations, hooks,
+  wrapper commands, new crates, or narrowly scoped new modules.
+- Avoid scattering downstream behavior across high-churn upstream files. If a
+  change must touch `codex-core`, TUI orchestration files, app-server protocol
+  types, sandboxing, permissions, or release tooling, document why the existing
+  extension points are insufficient before implementing it.
+- Keep downstream commits small and independently reviewable. Do not mix
+  upstream sync commits, local feature work, dependency changes, and formatting
+  churn in the same commit.
+- To sync upstream, update `main` from `upstream/main`, then merge `main` into
+  `custom/base`; resolve conflicts there before continuing feature work.
 - Crate names are prefixed with `codex-`. For example, the `core` folder's crate is named `codex-core`
 - When using format! and you can inline variables into {}, always do that.
 - Install any commands the repo relies on (for example `just`, `rg`, or `cargo-insta`) if they aren't already available before running instructions here.
